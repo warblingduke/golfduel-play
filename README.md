@@ -4,6 +4,8 @@ Public GitHub Pages landing for Golf Duel challenge links.
 
 Live site: https://warblingduke.github.io/golfduel-play/
 
+How the game is built, with a Grok Bot studio: [BUILDING.md](BUILDING.md).
+
 Preferred share format (HTTP 200, so iMessage previews show the challenged course):
 
 `https://warblingduke.github.io/golfduel-play/p/<slug>/?c=CODE&course=<slug>&mode=MODE&score=N&from=NAME&par=N`
