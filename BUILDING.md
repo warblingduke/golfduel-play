@@ -33,7 +33,7 @@ flowchart LR
   E --> F[TestFlight]
 ```
 
-I have an idea. A Grok Bot writes the brief. Claude Code does the heavy implementation in a worktree. A verification gate checks the work before we call it done. Then we merge and ship to TestFlight. A launcher keeps coding sessions focused: it routes the work, caps how many can run at once, and starts a fresh session so long builds don't go stale.
+I have an idea. A Grok Bot writes the brief. Claude Code does the heavy implementation in a worktree. A verification gate checks the work before we call it done. Then we merge and ship to TestFlight. A launcher keeps coding sessions focused: it routes the work, caps how many can run, and starts a fresh session so long builds don't go stale.
 
 This is a hybrid stack that Grok Bot orchestrates. Grok Bot runs the studio. Claude Code currently does the heavy coding. That split is deliberate. Grok Bot is strong at turning a rough idea into a tight brief and holding the quality bar, and I want more of the stack on Grok over time.
 
@@ -45,9 +45,9 @@ Speed has not come at the expense of quality. Last week, token use per coding se
 
 ## Why I'd be useful to the Grok team
 
-I'm a daily, high-volume Grok Bot user running a real multi-agent studio against a shipping consumer app, not a demo. That is a live stress test of Grok Bot orchestration: several specialized bots, a human in the loop, a verification gate, and a regular cadence to TestFlight.
+I'm a daily, high-volume Grok Bot user running a multi-agent studio against a shipping consumer app, not a demo: several specialized bots, a human in the loop, a verification gate, and a regular cadence to TestFlight.
 
-I can give the Grok team concrete product feedback from that setup, especially on multi-bot coordination, usage limits, and routines. Those are the pressure points I already hit while shipping.
+I can give the Grok team concrete feedback on multi-bot coordination, usage limits, and routines, pressure points I already hit while shipping.
 
 I'm also glad to build in public. I'll start posting on X, [@BobJohnson32512](https://x.com/BobJohnson32512), about how this Grok Bot studio actually works, what gets faster, and where the tools still get in the way.
 
