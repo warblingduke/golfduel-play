@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>You've been challenged on Golf Duel</title>
+  <meta name="description" content="A friend challenged you to beat their score on a real course. Open Golf Duel to play, or get the beta.">
+  <meta name="theme-color" content="#10261c">
+  <meta property="og:title" content="You've been challenged on Golf Duel">
+  <meta property="og:description" content="A friend challenged you to beat their score on a real course. Open the link to play.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://warblingduke.github.io/golfduel-play/">
+  <meta property="og:site_name" content="Golf Duel">
+  <meta property="og:image" content="https://warblingduke.github.io/golfduel-play/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="You've been challenged on Golf Duel">
+  <meta name="twitter:description" content="A friend challenged you to beat their score on a real course. Open the link to play.">
+  <meta name="twitter:image" content="https://warblingduke.github.io/golfduel-play/og.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%2310261c' width='32' height='32' rx='6'/%3E%3Ccircle cx='16' cy='20' r='7' fill='%232f6b49'/%3E%3Cpath d='M16 20V6h9l-2.4 3.6L25 13.2H16' fill='%23d4a43a'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #10261c;
+      --ink: #f4efe4;
+      --muted: #b7c9bb;
+      --gold: #d4a43a;
+      --gold-ink: #1a1404;
+      --line: rgba(244, 239, 228, 0.14);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: #10261c;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 22px calc(32px + env(safe-area-inset-bottom));
+      background:
+        radial-gradient(900px 520px at 50% -8%, #1c4a32 0%, transparent 62%),
+        #10261c;
+    }
+    .wrap { width: 100%; max-width: 420px; text-align: center; }
+    .flag {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 22px;
+      display: block;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+      margin: 0 0 10px;
+      font-weight: 750;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.45;
+      margin: 0 0 28px;
+    }
+    .code {
+      display: none;
+      margin: -12px 0 28px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .code.show { display: block; }
+    .btn {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--gold-ink);
+      margin-bottom: 12px;
+    }
+    .btn-gold:active { filter: brightness(0.96); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .btn-ghost:active { background: rgba(244, 239, 228, 0.06); }
+    .hidden { display: none; }
+    footer {
+      margin-top: 36px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.01em;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <svg class="flag" viewBox="0 0 56 56" aria-hidden="true">
+      <circle cx="28" cy="36" r="12" fill="#2f6b49"/>
+      <path d="M20 36c2-6 14-8 16 0 0 7-5 12-8 12s-8-5-8-12z" fill="#3d8c5c"/>
+      <rect x="26.2" y="8" width="2.4" height="28" rx="1.2" fill="#f4efe4"/>
+      <path d="M28.6 9.2h16.2l-4.2 6.2 4.2 6.2H28.6z" fill="#d4a43a"/>
+    </svg>
+    <h1 id="headline">Golf Duel</h1>
+    <p class="sub" id="sub">Real courses. One-thumb golf.</p>
+    <p class="code" id="codeLine"></p>
+    <a class="btn btn-gold hidden" id="openBtn" href="#">Open in Golf Duel</a>
+    <a class="btn btn-ghost" id="betaBtn" href="https://testflight.apple.com/join/VrVb2ysn">Get the beta</a>
+    <footer>Golf Duel</footer>
+  </main>
+  <script>
+    (function () {
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+        });
+      }
+      function titleCaseSlug(slug) {
+        return String(slug).split(/[-_]+/).filter(Boolean).map(function (w) {
+          return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+        }).join(" ");
+      }
+      function parseChallenge() {
+        var params = new URLSearchParams(location.search);
+        var code = (params.get("c") || "").trim();
+        var parts = location.pathname.split("/").filter(Boolean);
+        var idx = -1;
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].toLowerCase() === "c") { idx = i; break; }
+        }
+        if (!code && idx >= 0 && parts[idx + 1]) {
+          try { code = decodeURIComponent(parts[idx + 1]); } catch (e) { code = parts[idx + 1]; }
+        }
+        code = String(code).replace(/[?#].*$/, "").trim();
+        return {
+          code: code,
+          course: (params.get("course") || "").trim(),
+          score: (params.get("score") || "").trim(),
+          from: (params.get("from") || "").trim(),
+          par: (params.get("par") || "").trim(),
+          mode: (params.get("mode") || "").trim(),
+          params: params
+        };
+      }
+      function deepLink(ch) {
+        var q = new URLSearchParams();
+        ch.params.forEach(function (value, key) {
+          if (key !== "c" && value) q.set(key, value);
+        });
+        var qs = q.toString();
+        return "golfduel://c/" + encodeURIComponent(ch.code) + (qs ? "?" + qs : "");
+      }
+      var ch = parseChallenge();
+      var headline = document.getElementById("headline");
+      var sub = document.getElementById("sub");
+      var codeLine = document.getElementById("codeLine");
+      var openBtn = document.getElementById("openBtn");
+      var betaBtn = document.getElementById("betaBtn");
+      if (ch.from && ch.course && ch.score) {
+        headline.textContent = ch.from + " challenged you on Golf Duel: " + titleCaseSlug(ch.course) + " — beat " + ch.score;
+        sub.textContent = "Open the app to take the challenge, or get the beta if you don’t have it yet.";
+      } else if (ch.code || ch.from || ch.score) {
+        headline.textContent = (ch.from || "A friend") + " challenged you on Golf Duel";
+        if (ch.course && ch.score) {
+          sub.textContent = titleCaseSlug(ch.course) + " — beat " + ch.score;
+        } else if (ch.score) {
+          sub.textContent = "Beat " + ch.score + ".";
+        } else {
+          sub.textContent = "Open the app to take the challenge, or get the beta if you don’t have it yet.";
+        }
+      }
+      if (ch.code) {
+        codeLine.textContent = "Code " + ch.code.toUpperCase();
+        codeLine.classList.add("show");
+        var href = deepLink(ch);
+        openBtn.href = href;
+        openBtn.classList.remove("hidden");
+        betaBtn.classList.remove("btn-gold");
+        betaBtn.classList.add("btn-ghost");
+      } else {
+        betaBtn.classList.remove("btn-ghost");
+        betaBtn.classList.add("btn-gold");
+      }
+    })();
+  </script>
+</body>
+</html>
