@@ -52,7 +52,7 @@ I'm a daily, high-volume Grok Bot user running a multi-agent studio against a sh
 
 I can give the Grok team concrete feedback on multi-bot coordination, usage limits, and routines, pressure points I already hit while shipping.
 
-I'm also building in public. I posted the loop and last week's numbers on X, [@BobJohnson32512](https://x.com/BobJohnson32512/status/2129985151958483000), and I'll keep posting about how this studio actually works, what gets faster, and where the tools still get in the way.
+I'm also building in public. I posted the loop and last week's numbers on X, [@AssembledAgents](https://x.com/AssembledAgents/status/2129985151958483000), and I'll keep posting about how this studio actually works, what gets faster, and where the tools still get in the way.
 
 I want to put Grok models and the Grok API inside Golf Duel where they would actually help the game, not as a bolt-on. The ideas I'm exploring include AI caddie commentary and a course-description feature. Those are plans, not something I've shipped yet.
 
