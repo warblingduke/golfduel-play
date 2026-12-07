@@ -2,7 +2,7 @@
 
 **The plan is to map every golf course in America, so anyone can play their own home course with friends.**
 
-I'm Ethan Hoey. Golf Duel is that game: a mobile golf game on real courses, built so you can play a round and send a friend a challenge link. It's an iPhone app, a thin Swift shell around a JavaScript game engine, made for one-thumb play. The game reached TestFlight around December 6, 2026, with 19 real courses as the first step of that rollout. A 20th course is going into the next beta update. The public challenge page is here: [warblingduke.github.io/golfduel-play](https://warblingduke.github.io/golfduel-play/).
+I build things with AI agents. Golf Duel is that kind of project: a mobile golf game on real courses, built so you can play a round and send a friend a challenge link. It's an iPhone app, a thin Swift shell around a JavaScript game engine, made for one-thumb play. The game reached TestFlight around December 6, 2026, with 19 real courses as the first step of that rollout. A 20th course is going into the next beta update. The public challenge page is here: [warblingduke.github.io/golfduel-play](https://warblingduke.github.io/golfduel-play/).
 
 I build it with Grok Bot every day, and I'm applying to Grok for Builders.
 
